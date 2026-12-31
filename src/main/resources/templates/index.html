@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Shop Fashion, Mobiles & Laptops')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="ec-main">
+    <!-- Hero Carousel Banner -->
+    <section class="ec-hero-wrap" aria-label="Featured promotions">
+        <!-- Slide 1: Mobiles & Accessories -->
+        <div class="ec-hero-slide ec-hero-slide-1 active">
+            <div class="ec-hero-copy">
+                <span class="ec-hero-eyebrow">Grand Tech Festival • Up to 45% Off</span>
+                <h1>Upgrade to Next-Gen 5G Mobiles &amp; Audio</h1>
+                <p>Discover AMOLED smartphones, 42dB ANC wireless earbuds, GaN chargers, and fast power banks with free doorstep delivery.</p>
+                <div class="ec-hero-actions">
+                    <a th:href="@{/products(category='mobiles')}" class="ec-btn ec-btn-yellow ec-btn-lg">Shop Mobiles</a>
+                    <a th:href="@{/products(category='mobile-accessories')}" class="ec-btn ec-btn-outline ec-btn-lg">Explore Accessories</a>
+                </div>
+            </div>
+            <div class="ec-hero-visual">
+                <a th:href="@{/products(category='mobiles')}" class="ec-hero-float-card">
+                    <img th:src="@{/images/products/mobile-nova.jpg}" alt="Nova X5 Pro 5G">
+                    <div class="ec-hf-title">Nova X5 Pro 5G</div>
+                    <div class="ec-hf-price">₹24,999</div>
+                </a>
+                <a th:href="@{/products(category='mobile-accessories')}" class="ec-hero-float-card">
+                    <img th:src="@{/images/products/acc-earbuds.svg}" alt="SonicPods Pro ANC">
+                    <div class="ec-hf-title">SonicPods Pro ANC</div>
+                    <div class="ec-hf-price">₹2,999 (50% off)</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Slide 2: Shirts & Pants -->
+        <div class="ec-hero-slide ec-hero-slide-2">
+            <div class="ec-hero-copy">
+                <span class="ec-hero-eyebrow">Men's Wardrobe Edit • Starting ₹999</span>
+                <h1>Sharp Shirts &amp; Stretch Pants for Every Day</h1>
+                <p>Upgrade your closet with Oxford cotton shirts, breathable linen, soft flannel checks, tapered jeans, and khaki chinos.</p>
+                <div class="ec-hero-actions">
+                    <a th:href="@{/products(category='shirts')}" class="ec-btn ec-btn-yellow ec-btn-lg">Shop Shirts</a>
+                    <a th:href="@{/products(category='pants')}" class="ec-btn ec-btn-orange ec-btn-lg">Shop Pants</a>
+                </div>
+            </div>
+            <div class="ec-hero-visual">
+                <a th:href="@{/products(category='shirts')}" class="ec-hero-float-card">
+                    <img th:src="@{/images/products/shirt-oxford.jpg}" alt="Classic Oxford Shirt">
+                    <div class="ec-hf-title">Oxford Cotton Shirt</div>
+                    <div class="ec-hf-price">₹1,299</div>
+                </a>
+                <a th:href="@{/products(category='pants')}" class="ec-hero-float-card">
+                    <img th:src="@{/images/products/pant-jeans.jpg}" alt="Indigo Denim Jeans">
+                    <div class="ec-hf-title">Tapered Denim Jeans</div>
+                    <div class="ec-hf-price">₹1,999</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Slide 3: Laptops -->
+        <div class="ec-hero-slide ec-hero-slide-3">
+            <div class="ec-hero-copy">
+                <span class="ec-hero-eyebrow">Laptops &amp; Workstations • Instant Savings</span>
+                <h1>Power-Packed OLED &amp; Gaming Laptops</h1>
+                <p>Whether you're coding on the go, designing on 2.8K OLED, or pushing high FPS — find your perfect machine on ECart.</p>
+                <div class="ec-hero-actions">
+                    <a th:href="@{/products(category='laptops')}" class="ec-btn ec-btn-yellow ec-btn-lg">Shop Laptops</a>
+                    <a th:href="@{/deals}" class="ec-btn ec-btn-outline ec-btn-lg">See Today's Deals</a>
+                </div>
+            </div>
+            <div class="ec-hero-visual">
+                <a th:href="@{/products(category='laptops')}" class="ec-hero-float-card">
+                    <img th:src="@{/images/products/laptop-pro.svg}" alt="ZenBook Pro 14 OLED">
+                    <div class="ec-hf-title">ZenBook Pro 14 OLED</div>
+                    <div class="ec-hf-price">₹74,999</div>
+                </a>
+                <a th:href="@{/products(category='laptops')}" class="ec-hero-float-card">
+                    <img th:src="@{/images/products/laptop-gaming.svg}" alt="Viper G15 Gaming">
+                    <div class="ec-hf-title">Viper G15 RTX 4060</div>
+                    <div class="ec-hf-price">₹84,999</div>
+                </a>
+            </div>
+        </div>
+
+        <button type="button" class="ec-hero-arrow ec-hero-prev" aria-label="Previous slide">‹</button>
+        <button type="button" class="ec-hero-arrow ec-hero-next" aria-label="Next slide">›</button>
+        <div class="ec-hero-dots">
+            <button type="button" class="ec-hero-dot active" aria-label="Slide 1"></button>
+            <button type="button" class="ec-hero-dot" aria-label="Slide 2"></button>
+            <button type="button" class="ec-hero-dot" aria-label="Slide 3"></button>
+        </div>
+        <div class="ec-hero-fade"></div>
+    </section>
+
+    <div class="ec-container">
+        <!-- Access denied / info alerts -->
+        <div th:if="${param.denied}" class="ec-alert ec-alert-error">
+            You do not have permission to access that admin page.
+        </div>
+
+        <!-- Amazon-Signature 4-Column Overlapping Quad Category Cards -->
+        <section class="ec-quad-section">
+            <div class="ec-quad-grid">
+                <!-- Card 1: Shirts & Pants -->
+                <div class="ec-quad-card">
+                    <h2>Men's Fashion: Shirts &amp; Pants</h2>
+                    <div class="ec-quad-mini-grid">
+                        <a th:href="@{/products(category='shirts')}" class="ec-quad-mini-item">
+                            <div class="ec-quad-mini-img"><img th:src="@{/images/products/shirt-oxford.jpg}" alt="Oxford Shirts"></div>
+                            <span>Oxford Shirts</span>
+                        </a>
+                        <a th:href="@{/products(category='shirts')}" class="ec-quad-mini-item">
+                            <div class="ec-quad-mini-img"><img th:src="@{/images/products/shirt-check.jpg}" alt="Flannel Checks"></div>
+                            <span>Flannel Checks</span>
+                        </a>
+                        <a th:href="@{/products(category='pants')}" class="ec-quad-mini-item">
+                            <div class="ec-quad-mini-img"><img th:src="@{/images/products/pant-chinos.jpg}" alt="Cotton Chinos"></div>
+                            <span>Cotton Chinos</span>
+                        </a>
+                        <a th:href="@{/products(category='pants')}" class="ec-quad-mini-item">
+                            <div class="ec-quad-mini-img"><img th:src="@{/images/products/pant-jeans.jpg}" alt="Denim Jeans"></div>
+                            <span>Denim Jeans</span>
+                        </a>
+                    </div>
+                    <a th:href="@{/products(category='shirts')}" class="ec-quad-cta">Explore fashion collection →</a>
+                </div>
+
+                <!-- Card 2: Mobiles -->
+                <div class="ec-quad-card">
+                    <h2>Latest 5G Smartphones</h2>
+                    <a th:href="@{/products(category='mobiles')}" class="ec-quad-single-img">
+                        <img th:src="@{/images/products/mobile-edge.jpg}" alt="5G Smartphones">
+                    </a>
+                    <a th:href="@{/products(category='mobiles')}" class="ec-quad-cta">Shop all mobiles →</a>
+                </div>
+
+                <!-- Card 3: Mobile Accessories -->
+                <div class="ec-quad-card">
+                    <h2>Mobile Accessories Hub</h2>
+                    <div class="ec-quad-mini-grid">
+                        <a th:each="acc : ${accessories}" th:href="@{/products/{id}(id=${acc.id})}" class="ec-quad-mini-item">
+                            <div class="ec-quad-mini-img"><img th:src="@{${acc.imageUrl}}" th:alt="${acc.name}"></div>
+                            <span th:text="${acc.brand}">Accessory</span>
+                        </a>
+                        <a th:href="@{/deals}" class="ec-quad-mini-item">
+                            <div class="ec-quad-mini-img" style="background:#FFF8E6;flex-direction:column;font-weight:800;color:#CC0C39;">
+                                <span style="font-size:26px;color:#CC0C39;">50%</span>
+                                <span style="font-size:11px;color:#232F3E;">OFF DEALS</span>
+                            </div>
+                            <span>Bundle Deals</span>
+                        </a>
+                    </div>
+                    <a th:href="@{/products(category='mobile-accessories')}" class="ec-quad-cta">View all accessories →</a>
+                </div>
+
+                <!-- Card 4: Laptops -->
+                <div class="ec-quad-card">
+                    <h2>Laptops for Work &amp; Play</h2>
+                    <div class="ec-quad-mini-grid">
+                        <a th:each="lp : ${laptops}" th:href="@{/products/{id}(id=${lp.id})}" class="ec-quad-mini-item">
+                            <div class="ec-quad-mini-img"><img th:src="@{${lp.imageUrl}}" th:alt="${lp.name}"></div>
+                            <span th:text="${lp.brand}">Laptop</span>
+                        </a>
+                        <a th:href="@{/products(category='laptops',sort='price_asc')}" class="ec-quad-mini-item">
+                            <div class="ec-quad-mini-img" style="background:#EFF6FF;flex-direction:column;font-weight:800;color:#1D4ED8;">
+                                <span style="font-size:16px;color:#1D4ED8;">₹52,999</span>
+                                <span style="font-size:11px;color:#232F3E;">START RANGE</span>
+                            </div>
+                            <span>Student Picks</span>
+                        </a>
+                    </div>
+                    <a th:href="@{/products(category='laptops')}" class="ec-quad-cta">Compare all laptops →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Today's Deals Horizontal Shelf -->
+        <section class="ec-panel">
+            <div class="ec-panel-header">
+                <h2>Today's Top Deals</h2>
+                <a th:href="@{/deals}" style="font-size:13.5px;font-weight:600;">See all deals →</a>
+            </div>
+            <div class="ec-deals-row">
+                <a th:each="deal : ${deals}" th:href="@{/products/{id}(id=${deal.id})}" class="ec-deal-card">
+                    <div class="ec-deal-img">
+                        <img th:src="@{${deal.imageUrl}}" th:alt="${deal.name}">
+                    </div>
+                    <div class="ec-deal-badge-row">
+                        <span class="ec-deal-pct" th:text="'Up to ' + ${deal.discountPercent} + '% off'">40% off</span>
+                        <span class="ec-deal-text">Limited time</span>
+                    </div>
+                    <div class="ec-deal-title" th:text="${deal.name}">Product</div>
+                    <div style="margin-top:4px;font-weight:700;font-size:14px;">
+                        ₹<span th:text="${#numbers.formatInteger(deal.price, 1, 'COMMA')}">999</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Full Interactive Store Catalog Strip -->
+        <section class="ec-panel">
+            <div class="ec-panel-header">
+                <h2>Shop All Products</h2>
+                <div class="ec-chip-row">
+                    <a th:href="@{/products}" class="ec-chip active" th:text="'All (' + ${allProducts.size()} + ')'">All</a>
+                    <a th:each="cat : ${navCategories}"
+                       th:href="@{/products(category=${cat.slug})}"
+                       th:text="${cat.name}"
+                       class="ec-chip">Category</a>
+                </div>
+            </div>
+            <div class="ec-product-grid">
+                <th:block th:each="p : ${allProducts}">
+                    <div th:replace="~{fragments/product-card :: card(${p})}"></div>
+                </th:block>
+            </div>
+        </section>
+
+        <!-- Sign-in Recommendation Strip (Amazon-style) -->
+        <section th:if="${currentUser == null}" class="ec-panel" style="text-align:center;padding:28px;">
+            <p style="font-size:14px;color:#565959;margin:0 0 12px;">See personalized orders, saved cart, and faster checkout</p>
+            <a th:href="@{/login}" class="ec-btn ec-btn-yellow" style="min-width:220px;">Sign in</a>
+            <div style="font-size:12px;margin-top:8px;">
+                New customer? <a th:href="@{/register}">Start here.</a>
+            </div>
+        </section>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: toast}"></div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

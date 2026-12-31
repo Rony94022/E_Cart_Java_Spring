@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EEF1F4"/>
+    </radialGradient>
+    <linearGradient id="brick" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#E5E7EB"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="500" rx="195" ry="16" fill="#0F172A" opacity="0.12"/>
+  <g filter="url(#drop)">
+    <!-- Coiled Braided Cable -->
+    <g fill="none" stroke="#334155" stroke-width="14" stroke-linecap="round">
+      <ellipse cx="385" cy="365" rx="92" ry="74"/>
+      <ellipse cx="385" cy="365" rx="72" ry="56" stroke="#475569" stroke-width="11"/>
+      <ellipse cx="385" cy="365" rx="52" ry="38" stroke="#1E293B" stroke-width="10"/>
+    </g>
+    <!-- USB-C plug tip -->
+    <rect x="442" y="294" width="38" height="22" rx="6" fill="#1F2937"/>
+    <rect x="476" y="298" width="22" height="14" rx="3" fill="#CBD5E1"/>
+    <!-- 65W GaN Charger Brick -->
+    <rect x="92" y="220" width="212" height="184" rx="28" fill="url(#brick)" stroke="#CBD5E1" stroke-width="2.5"/>
+    <!-- Charcoal Front Faceplate -->
+    <rect x="116" y="242" width="164" height="140" rx="20" fill="#1E293B"/>
+    <!-- Ports -->
+    <rect x="148" y="274" width="44" height="16" rx="8" fill="#0B1120" stroke="#F59E0B" stroke-width="2"/>
+    <rect x="148" y="308" width="44" height="16" rx="8" fill="#0B1120" stroke="#38BDF8" stroke-width="2"/>
+    <rect x="148" y="342" width="54" height="18" rx="4" fill="#0B1120" stroke="#64748B" stroke-width="1.8"/>
+    <!-- Label -->
+    <text x="234" y="315" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#FF9900">65W</text>
+    <text x="234" y="336" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#CBD5E1">GaN II</text>
+    <!-- Wall Prongs -->
+    <rect x="128" y="402" width="18" height="44" rx="9" fill="#94A3B8"/>
+    <rect x="250" y="402" width="18" height="44" rx="9" fill="#94A3B8"/>
+  </g>
+</svg>

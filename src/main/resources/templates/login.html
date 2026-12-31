@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sign in')}"></head>
+<body class="ec-auth-page">
+
+<a th:href="@{/}" title="ECart Home">
+    <img th:src="@{/images/ecart-logo-dark.svg}" alt="ECart" class="ec-auth-logo">
+</a>
+
+<div class="ec-auth-card">
+    <h1>Sign in</h1>
+
+    <div th:if="${successMessage}" class="ec-alert ec-alert-success" style="margin-top:0;" th:text="${successMessage}">Account created</div>
+    <div th:if="${param.error}" class="ec-alert ec-alert-error" style="margin-top:0;">
+        Invalid email or password. Please try again.
+    </div>
+    <div th:if="${param.logout}" class="ec-alert ec-alert-info" style="margin-top:0;">
+        You have been signed out safely.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+        <div class="ec-form-group">
+            <label class="ec-form-label" for="email">Email address</label>
+            <input id="email" type="email" name="email" class="ec-input" required autofocus placeholder="you@example.com">
+        </div>
+
+        <div class="ec-form-group">
+            <label class="ec-form-label" for="password">Password</label>
+            <input id="password" type="password" name="password" class="ec-input" required placeholder="Enter your password">
+        </div>
+
+        <button type="submit" class="ec-btn ec-btn-yellow ec-btn-block ec-btn-lg" style="margin-top:6px;">
+            Sign in
+        </button>
+    </form>
+
+    <div class="ec-demo-box">
+        <strong>Demo Accounts (pre-seeded in MySQL):</strong><br>
+        Customer: <code>demo@ecart.in</code> / <code>demo123</code><br>
+        Admin: <code>admin@ecart.in</code> / <code>admin123</code>
+    </div>
+</div>
+
+<div class="ec-auth-divider"><span>New to ECart?</span></div>
+
+<a th:href="@{/register}" class="ec-btn ec-btn-outline" style="width:100%;max-width:420px;border-radius:8px;padding:10px;">
+    Create your ECart account
+</a>
+
+<div style="margin-top:28px;font-size:12px;color:#565959;">
+    <a th:href="@{/}">← Back to ECart Shopping</a>
+</div>
+
+</body>
+</html>

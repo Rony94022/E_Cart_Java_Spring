@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Your Orders')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="ec-main">
+    <div class="ec-container" style="max-width:1040px;padding-top:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:12px;">
+            <h1 style="margin:0;font-size:26px;font-weight:500;">Your Orders</h1>
+            <a th:href="@{/products}" class="ec-btn ec-btn-yellow">Continue Shopping</a>
+        </div>
+
+        <div th:if="${successMessage}" class="ec-alert ec-alert-success" th:text="${successMessage}">Success</div>
+        <div th:if="${errorMessage}" class="ec-alert ec-alert-error" th:text="${errorMessage}">Error</div>
+
+        <div th:if="${orders.isEmpty()}" class="ec-panel" style="text-align:center;padding:54px 20px;">
+            <h2 style="margin:0 0 8px;">You haven't placed any orders yet</h2>
+            <p style="color:#565959;margin:0 0 20px;">Once you buy a product, your order history and payment receipts will appear here.</p>
+            <a th:href="@{/products}" class="ec-btn ec-btn-yellow ec-btn-lg">Explore ECart</a>
+        </div>
+
+        <div th:each="order : ${orders}" class="ec-order-card">
+            <div class="ec-order-head">
+                <div style="display:flex;gap:28px;flex-wrap:wrap;">
+                    <div>
+                        ORDER PLACED
+                        <strong th:text="${#temporals.format(order.createdAt, 'd MMM yyyy')}">29 Dec 2026</strong>
+                    </div>
+                    <div>
+                        TOTAL
+                        <strong>₹<span th:text="${#numbers.formatInteger(order.totalAmount, 1, 'COMMA')}">1,299</span></strong>
+                    </div>
+                    <div>
+                        SHIP TO
+                        <strong th:text="${order.shippingName}">Aarav Sharma</strong>
+                    </div>
+                    <div th:if="${order.payment != null}">
+                        PAYMENT
+                        <span class="ec-pill" th:classappend="' ec-pill-' + ${order.payment.paymentStatus}"
+                              th:text="${order.payment.paymentStatus}">PAID</span>
+                    </div>
+                </div>
+                <div style="text-align:right;">
+                    ORDER # <strong style="display:inline;" th:text="${order.orderNumber}">EC-2026-ABC123</strong>
+                    <div style="margin-top:3px;">
+                        <a th:href="@{/orders/{num}(num=${order.orderNumber})}" style="font-weight:600;">View order details &amp; invoice →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ec-order-body">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+                    <div>
+                        <span class="ec-pill" th:classappend="' ec-pill-' + ${order.status}" th:text="${order.status}">CONFIRMED</span>
+                        <span th:if="${order.payment != null}" style="font-size:13px;color:#565959;margin-left:8px;"
+                              th:text="${order.payment.paymentMethod.displayName} + ' (' + ${order.payment.maskedInstrument} + ')'">Card</span>
+                    </div>
+                    <a th:href="@{/orders/{num}(num=${order.orderNumber})}" class="ec-btn ec-btn-outline ec-btn-sm">Manage Order</a>
+                </div>
+
+                <div th:each="item : ${order.items}" style="display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid #F0F2F2;">
+                    <img th:src="@{${item.productImage}}" th:alt="${item.productName}"
+                         style="width:72px;height:72px;object-fit:contain;background:#F7F8F8;border-radius:6px;padding:6px;">
+                    <div style="flex:1;">
+                        <div style="font-weight:600;font-size:14.5px;" th:text="${item.productName}">Product</div>
+                        <div style="font-size:12.5px;color:#565959;">
+                            Qty: <span th:text="${item.quantity}">1</span> • ₹<span th:text="${#numbers.formatInteger(item.unitPrice, 1, 'COMMA')}">1,299</span> each
+                        </div>
+                    </div>
+                    <form th:if="${item.product != null}" th:action="@{/cart/add}" method="post">
+                        <input type="hidden" name="productId" th:value="${item.product.id}">
+                        <input type="hidden" name="quantity" value="1">
+                        <button type="submit" class="ec-btn ec-btn-yellow ec-btn-sm">Buy it again</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: toast}"></div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

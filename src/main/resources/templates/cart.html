@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Shopping Cart')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="ec-main">
+    <div class="ec-container">
+        <div th:if="${errorMessage}" class="ec-alert ec-alert-error" th:text="${errorMessage}">Error</div>
+
+        <div th:if="${cartSummary.items.isEmpty()}" class="ec-panel" style="margin-top:24px;text-align:center;padding:60px 24px;">
+            <svg width="96" height="80" viewBox="0 0 96 80" fill="none" style="margin:0 auto 14px;">
+                <path d="M8 12 H20 L28 54 H78 L88 22 H24" stroke="#B0B8C1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="36" cy="67" r="6" fill="#FF9900"/>
+                <circle cx="72" cy="67" r="6" fill="#FF9900"/>
+            </svg>
+            <h1 style="margin:0 0 8px;font-size:26px;">Your ECart Cart is empty</h1>
+            <p style="color:#565959;margin:0 0 22px;">Explore our latest Shirts, Pants, Mobiles, Mobile Accessories, and Laptops.</p>
+            <a th:href="@{/products}" class="ec-btn ec-btn-yellow ec-btn-lg">Start Shopping</a>
+        </div>
+
+        <div th:if="${!cartSummary.items.isEmpty()}" class="ec-cart-layout">
+            <!-- Left: Cart Items List -->
+            <section class="ec-panel" style="margin-bottom:0;">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #E7E7E7;padding-bottom:10px;">
+                    <h1 style="margin:0;font-size:26px;font-weight:500;">Shopping Cart</h1>
+                    <span style="font-size:13px;color:#565959;">Price</span>
+                </div>
+
+                <div th:each="item : ${cartSummary.items}" class="ec-cart-item">
+                    <a th:href="@{/products/{id}(id=${item.product.id})}" class="ec-cart-thumb">
+                        <img th:src="@{${item.product.imageUrl}}" th:alt="${item.product.name}">
+                    </a>
+
+                    <div>
+                        <a th:href="@{/products/{id}(id=${item.product.id})}" style="font-size:16.5px;font-weight:600;color:#0F1111;"
+                           th:text="${item.product.name}">Product Name</a>
+                        <div style="font-size:12.5px;color:#565959;margin-top:3px;">
+                            Brand: <strong th:text="${item.product.brand}">Brand</strong> • Category:
+                            <span th:text="${item.product.category.name}">Category</span>
+                        </div>
+                        <div th:if="${item.product.stockQuantity > 0}" style="font-size:12.5px;color:#007600;font-weight:700;margin-top:4px;">In Stock</div>
+                        <div th:if="${item.product.stockQuantity <= 0}" style="font-size:12.5px;color:#B12704;font-weight:700;margin-top:4px;">Out of Stock</div>
+                        <div style="font-size:12px;color:#565959;margin-top:2px;">
+                            <span class="ec-prime-tag">✓ ecart</span> Eligible for FREE Delivery on orders ₹499+
+                        </div>
+
+                        <div style="display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap;">
+                            <div class="ec-qty-stepper">
+                                <form th:action="@{/cart/update}" method="post" style="display:inline;">
+                                    <input type="hidden" name="itemId" th:value="${item.id}">
+                                    <input type="hidden" name="quantity" th:value="${item.quantity - 1}">
+                                    <button type="submit" aria-label="Decrease quantity">−</button>
+                                </form>
+                                <span th:text="${item.quantity}">1</span>
+                                <form th:action="@{/cart/update}" method="post" style="display:inline;">
+                                    <input type="hidden" name="itemId" th:value="${item.id}">
+                                    <input type="hidden" name="quantity" th:value="${item.quantity + 1}">
+                                    <button type="submit" aria-label="Increase quantity">+</button>
+                                </form>
+                            </div>
+
+                            <form th:action="@{/cart/remove}" method="post">
+                                <input type="hidden" name="itemId" th:value="${item.id}">
+                                <button type="submit" style="background:none;border:none;color:#007185;font-size:13px;cursor:pointer;padding:0;font-weight:600;">
+                                    Delete
+                                </button>
+                            </form>
+
+                            <a th:href="@{/products/{id}(id=${item.product.id})}" style="font-size:13px;">View Item</a>
+                        </div>
+                    </div>
+
+                    <div class="ec-cart-item-price" style="text-align:right;">
+                        <div style="font-size:19px;font-weight:700;">
+                            ₹<span th:text="${#numbers.formatInteger(item.lineTotal, 1, 'COMMA')}">1,299</span>
+                        </div>
+                        <div style="font-size:12px;color:#565959;" th:if="${item.quantity > 1}">
+                            (₹<span th:text="${#numbers.formatInteger(item.product.price, 1, 'COMMA')}">1,299</span> each)
+                        </div>
+                        <div th:if="${item.product.discountPercent > 0}" style="font-size:12px;color:#CC0C39;font-weight:700;margin-top:4px;"
+                             th:text="${item.product.discountPercent} + '% off'">40% off</div>
+                    </div>
+                </div>
+
+                <div style="text-align:right;padding-top:14px;font-size:18px;">
+                    Subtotal (<span th:text="${cartSummary.totalQuantity}">1</span> item<span th:if="${cartSummary.totalQuantity != 1}">s</span>):
+                    <strong>₹<span th:text="${#numbers.formatInteger(cartSummary.subtotal, 1, 'COMMA')}">1,299</span></strong>
+                </div>
+            </section>
+
+            <!-- Right: Order Summary Box -->
+            <aside class="ec-summary-box">
+                <div th:if="${cartSummary.freeDeliveryEligible}" class="ec-free-ship-bar">
+                    ✓ Your order qualifies for <strong>FREE Delivery!</strong>
+                </div>
+                <div th:if="${!cartSummary.freeDeliveryEligible}" class="ec-alert ec-alert-info" style="margin:0 0 14px;">
+                    Add ₹<span th:text="${#numbers.formatInteger(cartSummary.amountForFreeDelivery, 1, 'COMMA')}">100</span> more for <strong>FREE Delivery</strong>.
+                </div>
+
+                <div class="ec-summary-row">
+                    <span>Items (<span th:text="${cartSummary.totalQuantity}">1</span>)</span>
+                    <span>₹<span th:text="${#numbers.formatInteger(cartSummary.mrpTotal, 1, 'COMMA')}">2,199</span></span>
+                </div>
+                <div class="ec-summary-row" th:if="${cartSummary.totalSavings > 0}" style="color:#007600;font-weight:600;">
+                    <span>ECart Savings</span>
+                    <span>−₹<span th:text="${#numbers.formatInteger(cartSummary.totalSavings, 1, 'COMMA')}">900</span></span>
+                </div>
+                <div class="ec-summary-row">
+                    <span>Delivery Fee</span>
+                    <span th:if="${cartSummary.deliveryFee == 0}" style="color:#007600;font-weight:700;">FREE</span>
+                    <span th:if="${cartSummary.deliveryFee > 0}">₹<span th:text="${#numbers.formatInteger(cartSummary.deliveryFee, 1, 'COMMA')}">49</span></span>
+                </div>
+
+                <div class="ec-summary-total">
+                    <span>Order Total</span>
+                    <span>₹<span th:text="${#numbers.formatInteger(cartSummary.grandTotal, 1, 'COMMA')}">1,299</span></span>
+                </div>
+
+                <a th:href="@{/checkout}" class="ec-btn ec-btn-yellow ec-btn-block ec-btn-lg" style="margin-top:16px;">
+                    Proceed to Checkout
+                </a>
+                <a th:href="@{/products}" class="ec-btn ec-btn-outline ec-btn-block" style="margin-top:10px;">
+                    Continue Shopping
+                </a>
+
+                <div style="margin-top:14px;font-size:12px;color:#565959;text-align:center;">
+                    🔒 100% Safe &amp; Secure Payments via Card, UPI, Net Banking &amp; COD
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: toast}"></div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

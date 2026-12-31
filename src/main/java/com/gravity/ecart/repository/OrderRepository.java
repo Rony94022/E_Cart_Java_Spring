@@ -1,0 +1,13 @@
+package com.gravity.ecart.repository;
+
+import com.gravity.ecart.entity.Order;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+import java.util.Optional;
+
+public interface OrderRepository extends JpaRepository<Order, Long> {
+    List<Order> findByUserIdOrderByCreatedAtDesc(Long userId);
+    Optional<Order> findByOrderNumberAndUserId(String orderNumber, Long userId);
+    Optional<Order> findByOrderNumber(String orderNumber);
+    List<Order> findAllByOrderByCreatedAtDesc();
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${activeCategory != null ? activeCategory.name : (dealsMode == true ? 'Today''s Deals' : 'All Products')})}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="ec-main">
+    <div class="ec-container">
+        <div class="ec-catalog-layout">
+            <!-- Left Amazon-style Filter Sidebar -->
+            <aside class="ec-sidebar">
+                <div class="ec-filter-group">
+                    <h3>Category</h3>
+                    <ul class="ec-filter-list">
+                        <li>
+                            <a th:href="@{/products(q=${query},sort=${sort})}"
+                               th:classappend="${#strings.isEmpty(categorySlug) ? ' active' : ''}">All Departments</a>
+                        </li>
+                        <li th:each="cat : ${navCategories}">
+                            <a th:href="@{/products(category=${cat.slug},q=${query},sort=${sort})}"
+                               th:text="${cat.name}"
+                               th:classappend="${categorySlug == cat.slug ? ' active' : ''}">Category</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <form th:action="@{/products}" method="get">
+                    <input type="hidden" name="category" th:value="${categorySlug}">
+                    <input type="hidden" name="q" th:value="${query}">
+                    <input type="hidden" name="sort" th:value="${sort}">
+
+                    <div class="ec-filter-group">
+                        <h3>Price Range (₹)</h3>
+                        <div class="ec-form-row" style="margin-bottom:8px;">
+                            <input type="number" name="minPrice" th:value="${minPrice}" class="ec-input" placeholder="Min" min="0">
+                            <input type="number" name="maxPrice" th:value="${maxPrice}" class="ec-input" placeholder="Max" min="0">
+                        </div>
+                        <button type="submit" class="ec-btn ec-btn-outline ec-btn-block ec-btn-sm">Apply Price</button>
+                    </div>
+
+                    <div class="ec-filter-group">
+                        <h3>Customer Rating</h3>
+                        <ul class="ec-filter-list">
+                            <li><a th:href="@{/products(category=${categorySlug},q=${query},minRating=4.5,sort=${sort})}"
+                                   th:classappend="${minRating != null and minRating == 4.5 ? ' active' : ''}">★★★★★ 4.5 &amp; Up</a></li>
+                            <li><a th:href="@{/products(category=${categorySlug},q=${query},minRating=4.0,sort=${sort})}"
+                                   th:classappend="${minRating != null and minRating == 4.0 ? ' active' : ''}">★★★★☆ 4.0 &amp; Up</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="ec-filter-group">
+                        <h3>Availability</h3>
+                        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;">
+                            <input type="checkbox" name="inStock" value="true" th:checked="${inStock}" onchange="this.form.submit()">
+                            Include In-Stock Only
+                        </label>
+                    </div>
+
+                    <a th:href="@{/products}" class="ec-btn ec-btn-outline ec-btn-block ec-btn-sm">Clear All Filters</a>
+                </form>
+            </aside>
+
+            <!-- Results Column -->
+            <section>
+                <div class="ec-results-bar">
+                    <div>
+                        <strong th:text="${products.size()} + ' results'">15 results</strong>
+                        <span th:if="${dealsMode == true}" style="color:#CC0C39;font-weight:700;"> — Today's Biggest Deals</span>
+                        <span th:if="${activeCategory != null}"> in <strong style="color:#C7511F;" th:text="${activeCategory.name}">Shirts</strong></span>
+                        <span th:if="${query != null and !#strings.isEmpty(query)}"> for "<strong style="color:#C7511F;" th:text="${query}">query</strong>"</span>
+                    </div>
+
+                    <form th:action="@{/products}" method="get" style="display:flex;align-items:center;gap:8px;">
+                        <input type="hidden" name="category" th:value="${categorySlug}">
+                        <input type="hidden" name="q" th:value="${query}">
+                        <input type="hidden" name="minPrice" th:value="${minPrice}">
+                        <input type="hidden" name="maxPrice" th:value="${maxPrice}">
+                        <input type="hidden" name="minRating" th:value="${minRating}">
+                        <input type="hidden" name="inStock" th:value="${inStock}">
+                        <label for="sortSelect" style="font-size:13px;color:#565959;white-space:nowrap;">Sort by:</label>
+                        <select id="sortSelect" name="sort" class="ec-select" style="width:auto;padding:6px 10px;font-size:13px;" onchange="this.form.submit()">
+                            <option value="featured" th:selected="${sort == 'featured'}">Featured</option>
+                            <option value="price_asc" th:selected="${sort == 'price_asc'}">Price: Low to High</option>
+                            <option value="price_desc" th:selected="${sort == 'price_desc'}">Price: High to Low</option>
+                            <option value="rating" th:selected="${sort == 'rating'}">Avg. Customer Review</option>
+                            <option value="discount" th:selected="${sort == 'discount'}">Biggest Discount</option>
+                        </select>
+                    </form>
+                </div>
+
+                <!-- Product Results Grid -->
+                <div th:if="${!products.isEmpty()}" class="ec-product-grid" style="grid-template-columns:repeat(3,1fr);">
+                    <th:block th:each="p : ${products}">
+                        <div th:with="redirectBack='/products?category=' + ${categorySlug} + '&q=' + ${query}"
+                             th:replace="~{fragments/product-card :: card(${p})}"></div>
+                    </th:block>
+                </div>
+
+                <!-- Empty State -->
+                <div th:if="${products.isEmpty()}" class="ec-panel" style="text-align:center;padding:56px 24px;">
+                    <h2 style="margin:0 0 8px;">No matching products found</h2>
+                    <p style="color:#565959;margin:0 0 18px;">Try removing a filter or searching for Shirts, Pants, Mobiles, Earbuds, or Laptops.</p>
+                    <a th:href="@{/products}" class="ec-btn ec-btn-yellow">Browse All Products</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: toast}"></div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

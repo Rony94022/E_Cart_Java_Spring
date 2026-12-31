@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' — ECart.in'">ECart.in</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/ecart.css}">
+</head>
+<body>
+
+<!-- ==================== AMAZON-STYLE HEADER ==================== -->
+<header th:fragment="header" class="ec-header">
+    <div class="ec-nav-top">
+        <!-- Unique ECart Logo -->
+        <a th:href="@{/}" class="ec-nav-item ec-brand-link" title="ECart Home">
+            <img th:src="@{/images/ecart-logo.svg}" alt="ECart" class="ec-brand-logo">
+        </a>
+
+        <!-- Deliver To -->
+        <a th:href="${currentUser != null ? '/profile' : '/login'}" class="ec-nav-item ec-deliver-box">
+            <svg class="ec-pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10Z"/>
+                <circle cx="12" cy="11" r="2.2"/>
+            </svg>
+            <div>
+                <span class="ec-nav-small" th:text="${currentUser != null ? 'Deliver to ' + currentUser.firstName : 'Deliver to'}">Deliver to</span>
+                <span class="ec-nav-bold" th:text="${currentUser != null and currentUser.city != null and !#strings.isEmpty(currentUser.city) ? currentUser.city + (currentUser.pincode != null and !#strings.isEmpty(currentUser.pincode) ? ' ' + currentUser.pincode : '') : 'India'}">India</span>
+            </div>
+        </a>
+
+        <!-- Search Bar with Category Dropdown -->
+        <form th:action="@{/products}" method="get" class="ec-search-form" role="search">
+            <select name="category" class="ec-search-select" aria-label="Search category">
+                <option value="">All Categories</option>
+                <option th:each="cat : ${navCategories}"
+                        th:value="${cat.slug}"
+                        th:text="${cat.name}"
+                        th:selected="${categorySlug != null and categorySlug == cat.slug}">Category</option>
+            </select>
+            <input type="text"
+                   name="q"
+                   th:value="${query}"
+                   class="ec-search-input"
+                   placeholder="Search ECart for shirts, pants, mobiles, earbuds, laptops..."
+                   aria-label="Search products">
+            <button type="submit" class="ec-search-btn" aria-label="Search">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"/>
+                    <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+                </svg>
+            </button>
+        </form>
+
+        <!-- Account & Lists Dropdown -->
+        <div class="ec-account-wrap">
+            <a th:href="${currentUser != null ? '/profile' : '/login'}" class="ec-nav-item">
+                <span class="ec-nav-small" th:text="${currentUser != null ? 'Hello, ' + currentUser.firstName : 'Hello, sign in'}">Hello, sign in</span>
+                <span class="ec-nav-bold">Account &amp; Lists ▾</span>
+            </a>
+            <div class="ec-account-menu">
+                <div th:if="${currentUser == null}">
+                    <a th:href="@{/login}" class="ec-btn ec-btn-yellow">Sign in</a>
+                    <div style="text-align:center;font-size:12px;color:#565959;margin-bottom:8px;">
+                        New customer? <a th:href="@{/register}">Start here.</a>
+                    </div>
+                </div>
+                <div th:if="${currentUser != null}">
+                    <div class="ec-menu-heading" th:text="${currentUser.fullName}">User</div>
+                    <a th:href="@{/profile}">Your Account &amp; Address</a>
+                    <a th:href="@{/orders}">Your Orders</a>
+                    <a th:href="@{/cart}">Your Shopping Cart</a>
+                    <a th:if="${currentUser.role == 'ROLE_ADMIN'}" th:href="@{/admin/products}">Admin Dashboard</a>
+                    <hr class="ec-menu-divider">
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="ec-menu-btn">Sign Out</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Returns & Orders -->
+        <a th:href="@{/orders}" class="ec-nav-item">
+            <span class="ec-nav-small">Returns</span>
+            <span class="ec-nav-bold">&amp; Orders</span>
+        </a>
+
+        <!-- Shopping Cart Icon -->
+        <a th:href="@{/cart}" class="ec-nav-item ec-cart-link" title="Shopping Cart">
+            <span class="ec-cart-icon-wrap">
+                <span class="ec-cart-count" th:text="${cartCount}">0</span>
+                <svg width="36" height="30" viewBox="0 0 36 30" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 4 H7 L10.5 21 H29 L33 9 H9"/>
+                    <circle cx="13" cy="26.5" r="2.2" fill="#FFFFFF"/>
+                    <circle cx="26.5" cy="26.5" r="2.2" fill="#FFFFFF"/>
+                </svg>
+            </span>
+            <span class="ec-cart-label">Cart</span>
+        </a>
+    </div>
+
+    <!-- Secondary Category Navigation Bar -->
+    <nav class="ec-nav-sub" aria-label="Categories">
+        <div class="ec-nav-sub-inner">
+            <a th:href="@{/products}" class="ec-sub-link" th:classappend="${categorySlug == '' and dealsMode == null ? ' active' : ''}">
+                <strong>☰ All</strong>
+            </a>
+            <a th:each="cat : ${navCategories}"
+               th:href="@{/products(category=${cat.slug})}"
+               th:text="${cat.name}"
+               th:classappend="${categorySlug == cat.slug ? ' active' : ''}"
+               class="ec-sub-link">Category</a>
+            <a th:href="@{/deals}" class="ec-sub-link ec-sub-highlight" th:classappend="${dealsMode == true ? ' active' : ''}">Today's Deals</a>
+            <a th:href="@{/orders}" class="ec-sub-link">My Orders</a>
+            <a th:if="${currentUser != null and currentUser.role == 'ROLE_ADMIN'}" th:href="@{/admin/products}" class="ec-sub-link ec-sub-highlight">Admin Panel</a>
+            <span class="ec-sub-right">Free delivery on orders ₹499+</span>
+        </div>
+    </nav>
+</header>
+
+<!-- ==================== FLASH TOAST ==================== -->
+<div th:fragment="toast">
+    <div th:if="${cartToast}" class="ec-toast">
+        <span style="color:#FF9900;font-weight:800;">✓</span>
+        <span th:text="${cartToast}">Added to cart</span>
+        <a th:href="@{/cart}">View Cart</a>
+    </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer th:fragment="footer" class="ec-footer">
+    <button type="button" class="ec-back-top" onclick="scrollToTopSmooth()">Back to top</button>
+    <div class="ec-footer-main">
+        <div class="ec-footer-cols">
+            <div>
+                <h4>Shop Categories</h4>
+                <a th:each="cat : ${navCategories}" th:href="@{/products(category=${cat.slug})}" th:text="${cat.name}">Category</a>
+            </div>
+            <div>
+                <h4>Your Account</h4>
+                <a th:href="@{/login}">Sign In</a>
+                <a th:href="@{/register}">Create Account</a>
+                <a th:href="@{/profile}">Saved Address</a>
+                <a th:href="@{/orders}">Track &amp; Manage Orders</a>
+                <a th:href="@{/cart}">Shopping Cart</a>
+            </div>
+            <div>
+                <h4>Shopping Benefits</h4>
+                <a th:href="@{/deals}">Today's Lightning Deals</a>
+                <a th:href="@{/products(sort='rating')}">Top Rated Products</a>
+                <a th:href="@{/products(sort='price_asc')}">Value Picks Under Budget</a>
+                <a th:href="@{/checkout}">Secure Payments (Card / UPI / COD)</a>
+            </div>
+            <div>
+                <h4>ECart Promise</h4>
+                <p style="font-size:13px;color:#CBD5E1;margin:0;line-height:1.6;">
+                    100% authentic fashion &amp; electronics with fast doorstep delivery,
+                    easy order cancellation, and encrypted payment processing backed by MySQL.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="ec-footer-bottom">
+        <img th:src="@{/images/ecart-logo.svg}" alt="ECart" style="height:34px;margin:0 auto 10px;">
+        <div>© 2026 ECart.in — Built with Spring Boot, Thymeleaf &amp; MySQL. All rights reserved.</div>
+    </div>
+    <script th:src="@{/js/ecart.js}"></script>
+</footer>
+
+</body>
+</html>

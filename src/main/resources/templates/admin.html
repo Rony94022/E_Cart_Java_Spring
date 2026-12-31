@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Dashboard')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="ec-main">
+    <div class="ec-container" style="padding-top:22px;">
+        <h1 style="margin:0 0 14px;font-size:26px;">ECart Admin Dashboard</h1>
+
+        <div th:if="${successMessage}" class="ec-alert ec-alert-success" th:text="${successMessage}">Success</div>
+        <div th:if="${errorMessage}" class="ec-alert ec-alert-error" th:text="${errorMessage}">Error</div>
+
+        <!-- Add / Edit Product Form -->
+        <section class="ec-panel">
+            <div class="ec-panel-header">
+                <h2 th:text="${productForm.id != null ? 'Edit Product #' + productForm.id : 'Add New Product'}">Add New Product</h2>
+                <a th:if="${productForm.id != null}" th:href="@{/admin/products}" class="ec-btn ec-btn-outline ec-btn-sm">Cancel Edit</a>
+            </div>
+            <form th:action="@{/admin/products/save}" th:object="${productForm}" method="post">
+                <input type="hidden" th:field="*{id}">
+                <div class="ec-form-row-3">
+                    <div class="ec-form-group">
+                        <label class="ec-form-label">Product Name *</label>
+                        <input type="text" th:field="*{name}" class="ec-input" required>
+                    </div>
+                    <div class="ec-form-group">
+                        <label class="ec-form-label">Brand</label>
+                        <input type="text" th:field="*{brand}" class="ec-input" placeholder="e.g. Raymond Studio">
+                    </div>
+                    <div class="ec-form-group">
+                        <label class="ec-form-label">Category *</label>
+                        <select th:field="*{categoryId}" class="ec-select" required>
+                            <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}">Cat</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="ec-form-row-3">
+                    <div class="ec-form-group">
+                        <label class="ec-form-label">SKU</label>
+                        <input type="text" th:field="*{sku}" class="ec-input" placeholder="Auto-generated if empty">
+                    </div>
+                    <div class="ec-form-group">
+                        <label class="ec-form-label">Selling Price (₹) *</label>
+                        <input type="number" step="0.01" th:field="*{price}" class="ec-input" required>
+                    </div>
+                    <div class="ec-form-group">
+                        <label class="ec-form-label">MRP (₹)</label>
+                        <input type="number" step="0.01" th:field="*{mrp}" class="ec-input">
+                    </div>
+                </div>
+
+                <div class="ec-form-row-3">
+                    <div class="ec-form-group">
+                        <label class="ec-form-label">Stock Quantity</label>
+                        <input type="number" th:field="*{stockQuantity}" class="ec-input" min="0">
+                    </div>
+                    <div class="ec-form-group">
+                        <label class="ec-form-label">Badge</label>
+                        <input type="text" th:field="*{badge}" class="ec-input" placeholder="Best Seller / New Arrival">
+                    </div>
+                    <div class="ec-form-group">
+                        <label class="ec-form-label">Image URL</label>
+                        <input type="text" th:field="*{imageUrl}" class="ec-input" placeholder="/images/products/...">
+                    </div>
+                </div>
+
+                <div class="ec-form-row">
+                    <div class="ec-form-group">
+                        <label class="ec-form-label">Short Description</label>
+                        <input type="text" th:field="*{shortDescription}" class="ec-input">
+                    </div>
+                    <div class="ec-form-group">
+                        <label class="ec-form-label">Specs (Key:Value;Key:Value)</label>
+                        <input type="text" th:field="*{specs}" class="ec-input" placeholder="Fabric:Cotton;Fit:Slim">
+                    </div>
+                </div>
+
+                <div class="ec-form-row-3">
+                    <div class="ec-form-group">
+                        <label class="ec-form-label">Rating (1.0 - 5.0)</label>
+                        <input type="number" step="0.1" min="1" max="5" th:field="*{rating}" class="ec-input">
+                    </div>
+                    <div class="ec-form-group">
+                        <label class="ec-form-label">Review Count</label>
+                        <input type="number" min="0" th:field="*{reviewCount}" class="ec-input">
+                    </div>
+                    <div class="ec-form-group">
+                        <label class="ec-form-label">Highlights (separate with |)</label>
+                        <input type="text" th:field="*{description}" class="ec-input" placeholder="Point one|Point two|Point three">
+                    </div>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+                    <label style="display:flex;align-items:center;gap:6px;font-size:13.5px;cursor:pointer;">
+                        <input type="checkbox" th:field="*{featured}"> Featured on Home Page
+                    </label>
+                    <button type="submit" class="ec-btn ec-btn-yellow ec-btn-lg">Save Product</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Catalog Inventory Table -->
+        <section class="ec-panel">
+            <div class="ec-panel-header">
+                <h2>Catalog Inventory (<span th:text="${products.size()}">15</span>)</h2>
+            </div>
+            <div class="ec-table-wrap">
+                <table class="ec-table">
+                    <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>SKU</th>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="p : ${products}">
+                        <td><img th:src="@{${p.imageUrl}}" th:alt="${p.name}" style="width:44px;height:44px;object-fit:contain;background:#F7F8F8;border-radius:4px;"></td>
+                        <td th:text="${p.sku}">SKU</td>
+                        <td>
+                            <strong th:text="${p.name}">Name</strong><br>
+                            <small style="color:#565959;" th:text="${p.brand}">Brand</small>
+                        </td>
+                        <td th:text="${p.category.name}">Cat</td>
+                        <td>₹<span th:text="${#numbers.formatInteger(p.price, 1, 'COMMA')}">999</span></td>
+                        <td th:text="${p.stockQuantity}">20</td>
+                        <td style="white-space:nowrap;">
+                            <a th:href="@{/admin/products(editId=${p.id})}" class="ec-btn ec-btn-outline ec-btn-sm">Edit</a>
+                            <form th:action="@{/admin/products/delete/{id}(id=${p.id})}" method="post" style="display:inline;"
+                                  onsubmit="return confirm('Delete this product?');">
+                                <button type="submit" class="ec-btn ec-btn-danger ec-btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- All Customer Orders Table -->
+        <section id="orders" class="ec-panel">
+            <div class="ec-panel-header">
+                <h2>Customer Orders (<span th:text="${orders.size()}">0</span>)</h2>
+            </div>
+            <div th:if="${orders.isEmpty()}" style="color:#565959;font-size:14px;">No orders placed yet.</div>
+            <div th:if="${!orders.isEmpty()}" class="ec-table-wrap">
+                <table class="ec-table">
+                    <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Customer</th>
+                        <th>Total</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th>Update</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="o : ${orders}">
+                        <td><a th:href="@{/orders/{num}(num=${o.orderNumber})}" th:text="${o.orderNumber}">EC-123</a></td>
+                        <td th:text="${o.shippingName}">Customer</td>
+                        <td>₹<span th:text="${#numbers.formatInteger(o.totalAmount, 1, 'COMMA')}">1,299</span></td>
+                        <td>
+                            <span th:if="${o.payment != null}" class="ec-pill" th:classappend="' ec-pill-' + ${o.payment.paymentStatus}"
+                                  th:text="${o.payment.paymentMethod + ' / ' + o.payment.paymentStatus}">CARD / PAID</span>
+                        </td>
+                        <td><span class="ec-pill" th:classappend="' ec-pill-' + ${o.status}" th:text="${o.status}">CONFIRMED</span></td>
+                        <td>
+                            <form th:action="@{/admin/orders/{id}/status(id=${o.id})}" method="post" style="display:flex;gap:6px;">
+                                <select name="status" class="ec-select" style="width:auto;padding:4px 8px;font-size:12.5px;">
+                                    <option th:each="st : ${orderStatuses}" th:value="${st}" th:text="${st}" th:selected="${o.status == st}">STATUS</option>
+                                </select>
+                                <button type="submit" class="ec-btn ec-btn-dark ec-btn-sm">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EEF1F4"/>
+    </radialGradient>
+    <linearGradient id="alu" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="50%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="oled" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="40%" stop-color="#1D4ED8"/>
+      <stop offset="76%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="462" rx="242" ry="18" fill="#0F172A" opacity="0.14"/>
+  <g filter="url(#drop)">
+    <!-- Display lid -->
+    <rect x="108" y="136" width="384" height="252" rx="18" fill="#0F172A" stroke="#CBD5E1" stroke-width="5"/>
+    <rect x="120" y="148" width="360" height="226" rx="8" fill="url(#oled)"/>
+    <!-- OLED abstract art -->
+    <circle cx="380" cy="240" r="78" fill="#FDE047" opacity="0.28"/>
+    <path d="M120 318 Q250 220 390 296 T480 264 L480 374 L120 374 Z" fill="#0F172A" opacity="0.5"/>
+    <circle cx="300" cy="142" r="2.5" fill="#475569"/>
+    <!-- Aluminum Deck Base -->
+    <path d="M44 432 L106 388 L494 388 L556 432 L542 446 L58 446 Z" fill="url(#alu)" stroke="#94A3B8" stroke-width="1.5"/>
+    <rect x="58" y="438" width="484" height="10" rx="4" fill="#94A3B8"/>
+    <!-- Keyboard deck lines -->
+    <path d="M120 398 L480 398 L508 422 L92 422 Z" fill="#1E293B" opacity="0.78"/>
+    <!-- Trackpad -->
+    <path d="M254 426 L346 426 L354 436 L246 436 Z" fill="#E2E8F0" opacity="0.8"/>
+    <!-- Thumb notch -->
+    <rect x="272" y="438" width="56" height="4" rx="2" fill="#64748B"/>
+  </g>
+</svg>

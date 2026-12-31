@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Your Account')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="ec-main">
+    <div class="ec-container" style="max-width:720px;padding-top:24px;">
+        <h1 style="margin:0 0 16px;font-size:26px;font-weight:500;">Your Account &amp; Delivery Address</h1>
+
+        <div th:if="${successMessage}" class="ec-alert ec-alert-success" th:text="${successMessage}">Saved</div>
+        <div th:if="${errorMessage}" class="ec-alert ec-alert-error" th:text="${errorMessage}">Error</div>
+
+        <section class="ec-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+                <div>
+                    <div style="font-size:18px;font-weight:700;" th:text="${profileUser.fullName}">User</div>
+                    <div style="font-size:13px;color:#565959;" th:text="${profileUser.email}">user@ecart.in</div>
+                </div>
+                <span class="ec-pill ec-pill-PACKED" th:text="${profileUser.role == 'ROLE_ADMIN' ? 'ADMIN' : 'CUSTOMER'}">CUSTOMER</span>
+            </div>
+
+            <form th:action="@{/profile}" method="post">
+                <div class="ec-form-row">
+                    <div class="ec-form-group">
+                        <label class="ec-form-label" for="fullName">Full Name</label>
+                        <input id="fullName" type="text" name="fullName" th:value="${profileUser.fullName}" class="ec-input" required>
+                    </div>
+                    <div class="ec-form-group">
+                        <label class="ec-form-label" for="phone">Mobile Number</label>
+                        <input id="phone" type="tel" name="phone" th:value="${profileUser.phone}" class="ec-input">
+                    </div>
+                </div>
+
+                <div class="ec-form-group">
+                    <label class="ec-form-label" for="address">Default Shipping Address</label>
+                    <input id="address" type="text" name="address" th:value="${profileUser.address}" class="ec-input">
+                </div>
+
+                <div class="ec-form-row-3">
+                    <div class="ec-form-group">
+                        <label class="ec-form-label" for="city">City</label>
+                        <input id="city" type="text" name="city" th:value="${profileUser.city}" class="ec-input">
+                    </div>
+                    <div class="ec-form-group">
+                        <label class="ec-form-label" for="state">State</label>
+                        <input id="state" type="text" name="state" th:value="${profileUser.state}" class="ec-input">
+                    </div>
+                    <div class="ec-form-group">
+                        <label class="ec-form-label" for="pincode">Pincode</label>
+                        <input id="pincode" type="text" name="pincode" th:value="${profileUser.pincode}" class="ec-input">
+                    </div>
+                </div>
+
+                <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <button type="submit" class="ec-btn ec-btn-yellow ec-btn-lg">Save Changes</button>
+                    <a th:href="@{/orders}" class="ec-btn ec-btn-outline ec-btn-lg">View My Orders</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

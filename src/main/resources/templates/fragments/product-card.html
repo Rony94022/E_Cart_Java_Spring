@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="card(p)" class="ec-product-card">
+    <span th:if="${p.badge != null and !#strings.isEmpty(p.badge)}"
+          th:text="${p.badge}"
+          th:classappend="${p.badge == 'ECart Choice' ? ' ec-badge-choice' : (p.badge == 'Limited Time Deal' ? ' ec-badge-deal' : (p.badge == 'New Arrival' ? ' ec-badge-new' : ''))}"
+          class="ec-badge-tag">Best Seller</span>
+
+    <a th:href="@{/products/{id}(id=${p.id})}" class="ec-product-img-wrap">
+        <img th:src="@{${p.imageUrl}}" th:alt="${p.name}">
+    </a>
+
+    <div class="ec-product-body">
+        <div class="ec-product-brand" th:text="${p.brand}">Brand</div>
+        <a th:href="@{/products/{id}(id=${p.id})}" class="ec-product-title" th:text="${p.name}">Product Title</a>
+
+        <div class="ec-rating-row">
+            <span class="ec-stars" th:text="${p.rating >= 4.7 ? '★★★★★' : '★★★★☆'}">★★★★☆</span>
+            <span style="font-weight:700;font-size:12px;" th:text="${#numbers.formatDecimal(p.rating, 1, 1)}">4.5</span>
+            <span class="ec-review-count" th:text="'(' + ${#numbers.formatInteger(p.reviewCount, 1, 'COMMA')} + ')'">(120)</span>
+        </div>
+
+        <div class="ec-price-row">
+            <span>
+                <span class="ec-price-symbol">₹</span>
+                <span class="ec-price-main" th:text="${#numbers.formatInteger(p.price, 1, 'COMMA')}">1,299</span>
+            </span>
+            <span th:if="${p.discountPercent > 0}" class="ec-price-mrp"
+                  th:text="'₹' + ${#numbers.formatInteger(p.mrp, 1, 'COMMA')}">₹2,199</span>
+            <span th:if="${p.discountPercent > 0}" class="ec-price-off"
+                  th:text="'(' + ${p.discountPercent} + '% off)'">(40% off)</span>
+        </div>
+
+        <div class="ec-prime-line">
+            <span class="ec-prime-tag">✓ ecart</span>
+            <span th:if="${p.stockQuantity > 0}">FREE Delivery</span>
+            <span th:if="${p.stockQuantity <= 0}" style="color:#B12704;font-weight:700;">Out of Stock</span>
+        </div>
+
+        <div class="ec-card-actions" th:if="${p.stockQuantity > 0}">
+            <form th:action="@{/cart/add}" method="post">
+                <input type="hidden" name="productId" th:value="${p.id}">
+                <input type="hidden" name="quantity" value="1">
+                <input type="hidden" name="redirectTo" th:value="${redirectBack != null ? redirectBack : '/'}">
+                <button type="submit" class="ec-btn ec-btn-yellow ec-btn-block ec-btn-sm">Add to Cart</button>
+            </form>
+            <form th:action="@{/cart/buy-now}" method="post">
+                <input type="hidden" name="productId" th:value="${p.id}">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="ec-btn ec-btn-orange ec-btn-block ec-btn-sm">Buy Now</button>
+            </form>
+        </div>
+        <div class="ec-card-actions" th:if="${p.stockQuantity <= 0}">
+            <a th:href="@{/products/{id}(id=${p.id})}" class="ec-btn ec-btn-outline ec-btn-block ec-btn-sm">View Details</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

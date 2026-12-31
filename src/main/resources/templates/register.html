@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Create Account')}"></head>
+<body class="ec-auth-page">
+
+<a th:href="@{/}" title="ECart Home">
+    <img th:src="@{/images/ecart-logo-dark.svg}" alt="ECart" class="ec-auth-logo">
+</a>
+
+<div class="ec-auth-card ec-auth-card-wide">
+    <h1>Create account</h1>
+
+    <div th:if="${errorMessage}" class="ec-alert ec-alert-error" style="margin-top:0;" th:text="${errorMessage}">Error</div>
+
+    <form th:action="@{/register}" th:object="${registerForm}" method="post">
+        <div class="ec-form-row">
+            <div class="ec-form-group">
+                <label class="ec-form-label" for="fullName">Your Full Name *</label>
+                <input id="fullName" type="text" th:field="*{fullName}" class="ec-input" required placeholder="First and last name">
+            </div>
+            <div class="ec-form-group">
+                <label class="ec-form-label" for="phone">Mobile Number</label>
+                <input id="phone" type="tel" th:field="*{phone}" class="ec-input" placeholder="9876543210">
+            </div>
+        </div>
+
+        <div class="ec-form-group">
+            <label class="ec-form-label" for="email">Email Address *</label>
+            <input id="email" type="email" th:field="*{email}" class="ec-input" required placeholder="name@example.com">
+        </div>
+
+        <div class="ec-form-row">
+            <div class="ec-form-group">
+                <label class="ec-form-label" for="password">Password *</label>
+                <input id="password" type="password" th:field="*{password}" class="ec-input" required minlength="6" placeholder="At least 6 characters">
+            </div>
+            <div class="ec-form-group">
+                <label class="ec-form-label" for="confirmPassword">Re-enter Password *</label>
+                <input id="confirmPassword" type="password" th:field="*{confirmPassword}" class="ec-input" required minlength="6" placeholder="Confirm password">
+            </div>
+        </div>
+
+        <hr class="ec-detail-divider">
+        <div style="font-size:13px;font-weight:700;color:#565959;margin-bottom:10px;">Default Delivery Address (Optional — can add at checkout)</div>
+
+        <div class="ec-form-group">
+            <label class="ec-form-label" for="address">Street Address</label>
+            <input id="address" type="text" th:field="*{address}" class="ec-input" placeholder="Flat, street, landmark">
+        </div>
+
+        <div class="ec-form-row-3">
+            <div class="ec-form-group">
+                <label class="ec-form-label" for="city">City</label>
+                <input id="city" type="text" th:field="*{city}" class="ec-input" placeholder="Bengaluru">
+            </div>
+            <div class="ec-form-group">
+                <label class="ec-form-label" for="state">State</label>
+                <input id="state" type="text" th:field="*{state}" class="ec-input" placeholder="Karnataka">
+            </div>
+            <div class="ec-form-group">
+                <label class="ec-form-label" for="pincode">Pincode</label>
+                <input id="pincode" type="text" th:field="*{pincode}" class="ec-input" placeholder="560038">
+            </div>
+        </div>
+
+        <button type="submit" class="ec-btn ec-btn-yellow ec-btn-block ec-btn-lg" style="margin-top:8px;">
+            Create your ECart account
+        </button>
+    </form>
+
+    <hr class="ec-detail-divider" style="margin-top:18px;">
+    <div style="font-size:13.5px;text-align:center;">
+        Already have an account? <a th:href="@{/login}"><strong>Sign in ▸</strong></a>
+    </div>
+</div>
+
+</body>
+</html>

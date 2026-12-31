@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF3"/>
+    </radialGradient>
+    <linearGradient id="chassis" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <linearGradient id="gScreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F1A"/>
+      <stop offset="50%" stop-color="#7C2D12"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#090D16" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="466" rx="248" ry="18" fill="#0F172A" opacity="0.18"/>
+  <g filter="url(#drop)">
+    <!-- Display lid -->
+    <path d="M104 134 L496 134 L506 392 L94 392 Z" fill="#0B0F19" stroke="#334155" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="114" y="146" width="372" height="232" rx="6" fill="url(#gScreen)"/>
+    <!-- Sharp gaming geometric glow -->
+    <polygon points="114,378 242,208 338,312 486,162 486,378" fill="#F59E0B" opacity="0.25"/>
+    <polygon points="190,378 300,238 418,378" fill="#FF6B00" opacity="0.28"/>
+    <circle cx="300" cy="140" r="2.5" fill="#94A3B8"/>
+    <!-- Base Deck -->
+    <path d="M36 438 L94 392 L506 392 L564 438 L548 456 L52 456 Z" fill="url(#chassis)" stroke="#475569" stroke-width="1.5"/>
+    <!-- Amber Backlit Keyboard Glow -->
+    <path d="M116 400 L484 400 L516 426 L84 426 Z" fill="#090D16" stroke="#FF9900" stroke-width="1.6" opacity="0.95"/>
+    <g stroke="#FF9900" stroke-width="2" opacity="0.85">
+      <line x1="128" y1="406" x2="472" y2="406"/>
+      <line x1="114" y1="413" x2="486" y2="413"/>
+      <line x1="100" y1="420" x2="500" y2="420"/>
+    </g>
+    <!-- Front amber accent strip -->
+    <rect x="52" y="446" width="496" height="8" rx="3" fill="#0F172A"/>
+    <rect x="180" y="448" width="240" height="3" rx="1.5" fill="#FF9900"/>
+    <path d="M248 430 L352 430 L360 442 L240 442 Z" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+  </g>
+</svg>

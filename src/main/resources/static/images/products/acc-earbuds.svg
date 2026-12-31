@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EEF1F4"/>
+    </radialGradient>
+    <linearGradient id="pearl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#ECEFF3"/>
+      <stop offset="100%" stop-color="#D1D5DB"/>
+    </linearGradient>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="512" rx="180" ry="18" fill="#0F172A" opacity="0.12"/>
+  <g filter="url(#drop)">
+    <!-- Open Charging Case -->
+    <path d="M180 250 Q300 185 420 250 L414 298 L186 298 Z" fill="url(#pearl)" stroke="#CBD5E1" stroke-width="2"/>
+    <ellipse cx="300" cy="296" rx="112" ry="30" fill="#D5DBE2"/>
+    <rect x="180" y="286" width="240" height="196" rx="68" fill="url(#pearl)" stroke="#CBD5E1" stroke-width="2.5"/>
+    <ellipse cx="300" cy="296" rx="108" ry="26" fill="#E2E8F0"/>
+    <!-- Hinge & LED indicator -->
+    <rect x="262" y="276" width="76" height="12" rx="6" fill="#94A3B8"/>
+    <circle cx="300" cy="368" r="5" fill="#10B981"/>
+    <circle cx="300" cy="368" r="10" fill="#10B981" opacity="0.2"/>
+    <!-- Left Earbud -->
+    <g transform="translate(-4, -8)">
+      <ellipse cx="222" cy="188" rx="44" ry="36" fill="url(#pearl)" stroke="#CBD5E1" stroke-width="2"/>
+      <rect x="200" y="200" width="26" height="126" rx="13" fill="url(#pearl)" stroke="#CBD5E1" stroke-width="2" transform="rotate(-10 213 263)"/>
+      <ellipse cx="192" cy="190" rx="12" ry="17" fill="#334155"/>
+      <rect x="218" y="168" width="16" height="6" rx="3" fill="#475569"/>
+      <circle cx="203" cy="292" r="4" fill="#94A3B8"/>
+    </g>
+    <!-- Right Earbud -->
+    <g transform="translate(4, -8)">
+      <ellipse cx="378" cy="188" rx="44" ry="36" fill="url(#pearl)" stroke="#CBD5E1" stroke-width="2"/>
+      <rect x="374" y="200" width="26" height="126" rx="13" fill="url(#pearl)" stroke="#CBD5E1" stroke-width="2" transform="rotate(10 387 263)"/>
+      <ellipse cx="408" cy="190" rx="12" ry="17" fill="#334155"/>
+      <rect x="366" y="168" width="16" height="6" rx="3" fill="#475569"/>
+      <circle cx="397" cy="292" r="4" fill="#94A3B8"/>
+    </g>
+  </g>
+</svg>
